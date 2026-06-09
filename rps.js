@@ -1,17 +1,16 @@
 function RPS() {
-    const randomNumber = Math.random();
 
-    let aiMove = '';
+    function getAiMove() {
+        const randomNumber = Math.random();
 
-    if (randomNumber >= 0 && randomNumber <= 0.3) {
-        aiMove = '✊';
-    } else if (randomNumber >= 0.3 && randomNumber <= 0.7) {
-        aiMove = '🖐️';
-    } else if (randomNumber >= 0.7 && randomNumber <= 1) {
-        aiMove = '✌️';
+        if (randomNumber >= 0 && randomNumber <= 0.3) {
+            return '✊';
+        } else if (randomNumber >= 0.3 && randomNumber <= 0.7) {
+            return '🖐️';
+        } else if (randomNumber >= 0.7 && randomNumber <= 1) {
+            return '✌️';
+        }
     }
-
-
 
     const rock = document.getElementById('rock');
     const paper = document.getElementById('paper');
@@ -19,6 +18,7 @@ function RPS() {
     let result = document.querySelector('p');
 
     rock.addEventListener('click', function () {
+        const aiMove = getAiMove();
         if (aiMove === '✊') {
             result.textContent = `you picked ✊ Computer picked ${aiMove} Tie`;
         } else if (aiMove === '🖐️') {
@@ -29,6 +29,7 @@ function RPS() {
     })
 
     paper.addEventListener('click', function () {
+        const aiMove = getAiMove();
         if (aiMove === '✊') {
             result.textContent = `you picked 🖐️ Computer picked ${aiMove} You win`;
         } else if (aiMove === '🖐️') {
@@ -39,6 +40,7 @@ function RPS() {
     })
 
     scissors.addEventListener('click', function () {
+        const aiMove = getAiMove();
         if (aiMove === '✊') {
             result.textContent = `you picked ✌️ Computer picked ${aiMove} You lose`;
         } else if (aiMove === '🖐️') {
@@ -47,8 +49,6 @@ function RPS() {
             result.textContent = `you picked ✌️ Computer picked ${aiMove} Tie`
         }
     })
-
-    console.log(result);
 
 }
 
