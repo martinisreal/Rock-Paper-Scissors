@@ -12,6 +12,10 @@ function RPS() {
         }
     }
 
+    let scorePlayer = 0;
+    let scoreAi = 0;
+    const playerScore = document.getElementById('player');
+    const aiScore = document.getElementById('computer');
     const rock = document.getElementById('rock');
     const paper = document.getElementById('paper');
     const scissors = document.getElementById('scissors');
@@ -22,9 +26,13 @@ function RPS() {
         if (aiMove === '✊') {
             result.textContent = `you picked ✊ Computer picked ${aiMove} Tie`;
         } else if (aiMove === '🖐️') {
-            result.textContent = `you picked ✊ Computer picked ${aiMove} You lose`
+            result.textContent = `you picked ✊ Computer picked ${aiMove} You lose`;
+            scoreAi += 1;
+            aiScore.textContent = `Computer: ${scoreAi}`;
         } else if (aiMove === '✌️') {
-            result.textContent = `you picked ✊ Computer picked ${aiMove} You win`
+            result.textContent = `you picked ✊ Computer picked ${aiMove} You win`;
+            scorePlayer += 1;
+            playerScore.textContent = `Player: ${scorePlayer}`;
         }
     })
 
@@ -32,10 +40,14 @@ function RPS() {
         const aiMove = getAiMove();
         if (aiMove === '✊') {
             result.textContent = `you picked 🖐️ Computer picked ${aiMove} You win`;
+            scorePlayer += 1;
+            playerScore.textContent = `Player: ${scorePlayer}`;
         } else if (aiMove === '🖐️') {
-            result.textContent = `you picked 🖐️ Computer picked ${aiMove} Tie`
+            result.textContent = `you picked 🖐️ Computer picked ${aiMove} Tie`;
         } else if (aiMove === '✌️') {
-            result.textContent = `you picked 🖐️ Computer picked ${aiMove} You lose`
+            result.textContent = `you picked 🖐️ Computer picked ${aiMove} You lose`;
+            scoreAi += 1;
+            aiScore.textContent = `Computer: ${scoreAi}`;
         }
     })
 
@@ -43,10 +55,14 @@ function RPS() {
         const aiMove = getAiMove();
         if (aiMove === '✊') {
             result.textContent = `you picked ✌️ Computer picked ${aiMove} You lose`;
+            scoreAi += 1;
+            aiScore.textContent = `Computer: ${scoreAi}`;
         } else if (aiMove === '🖐️') {
-            result.textContent = `you picked ✌️ Computer picked ${aiMove} You win`
+            result.textContent = `you picked ✌️ Computer picked ${aiMove} You win`;
+            scorePlayer += 1;
+            playerScore.textContent = `Player: ${scorePlayer}`;
         } else if (aiMove === '✌️') {
-            result.textContent = `you picked ✌️ Computer picked ${aiMove} Tie`
+            result.textContent = `you picked ✌️ Computer picked ${aiMove} Tie`;
         }
     })
 
